@@ -203,7 +203,7 @@ target_compile_definitions(RetroEngine PRIVATE
     DECOMP_VERSION="${DECOMP_VERSION}"
 )
 
-if(RETRO_DISCORD_RPC AND NOT RETRO_ORIGINAL_CODE)
+if(RETRO_DISCORD_RPC AND NOT RETRO_ORIGINAL_CODE AND (PLATFORM STREQUAL "Windows" OR PLATFORM STREQUAL "Linux"))
     if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/all/discord-rpc/src/discord_rpc.cpp")
         message(FATAL_ERROR "Discord RPC submodule is missing. Run: git submodule update --init --recursive")
     endif()

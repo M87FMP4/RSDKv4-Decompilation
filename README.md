@@ -106,7 +106,7 @@ Discord Rich Presence is supported by the Windows, Linux, and macOS desktop buil
 ClientID=your_application_id
 ```
 
-Presence shows the game title and current stage, or the menu/pause state. Leave `ClientID` empty to disable it. The CMake option `RETRO_DISCORD_RPC=OFF` excludes RPC from Windows and Linux CMake builds.
+Presence shows the game title and current stage, or the menu/pause state. The elapsed time starts once per game session and does not reset when the current stage or pause state changes. Leave `ClientID` empty to disable it. The CMake option `RETRO_DISCORD_RPC=OFF` excludes RPC from Windows and Linux CMake builds.
 
 ## Unofficial Branches
 Follow the installation instructions in the readme of each branch.

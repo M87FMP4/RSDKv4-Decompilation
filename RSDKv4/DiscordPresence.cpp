@@ -4,11 +4,13 @@
 
 #include <cstdio>
 #include <cstring>
+#include <ctime>
 
 char discordClientId[0x100] = "";
 
 namespace {
 bool initialized = false;
+std::time_t sessionStartTimestamp = 0;
 char lastDetails[128] = "";
 char lastState[128]   = "";
 }
@@ -20,6 +22,7 @@ void DiscordPresence_Init(const char *clientId)
 
     DiscordEventHandlers handlers{};
     Discord_Initialize(clientId, &handlers, 0, nullptr);
+    sessionStartTimestamp = std::time(nullptr);
     initialized = true;
 }
 
@@ -42,8 +45,9 @@ void DiscordPresence_Update(const char *details, const char *state)
     std::snprintf(lastState, sizeof(lastState), "%s", nextState);
 
     DiscordRichPresence presence{};
-    presence.details = lastDetails;
-    presence.state   = lastState;
+    presence.details        = lastDetails;
+    presence.state          = lastState;
+    presence.startTimestamp = static_cast<int64_t>(sessionStartTimestamp);
     Discord_UpdatePresence(&presence);
 }
 
