@@ -10,3 +10,9 @@
 [submodule "dependencies/all/asio"]
 	path = dependencies/all/asio
 	url = https://github.com/chriskohlhoff/asio.git
+[submodule "dependencies/all/discord-rpc"]
+	path = dependencies/all/discord-rpc
+	url = https://github.com/discord/discord-rpc.git
+[submodule "dependencies/all/rapidjson"]
+	path = dependencies/all/rapidjson
+	url = https://github.com/Tencent/rapidjson.git

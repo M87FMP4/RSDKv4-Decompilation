@@ -1,4 +1,7 @@
 #include "RetroEngine.hpp"
+#if RETRO_DISCORD_RPC
+#include "DiscordPresence.hpp"
+#endif
 
 #if !RETRO_USE_ORIGINAL_CODE
 bool usingCWD        = false;
@@ -525,6 +528,9 @@ void RetroEngine::Init()
 void RetroEngine::Run()
 {
     Engine.deltaTime = 0.0f;
+#if RETRO_DISCORD_RPC
+    DiscordPresence_Init(discordClientId);
+#endif
 
     unsigned long long targetFreq = SDL_GetPerformanceFrequency() / Engine.refreshRate;
     unsigned long long curTicks   = 0;
@@ -542,6 +548,19 @@ void RetroEngine::Run()
         Engine.deltaTime = 1.0 / 60;
 #endif
         running = ProcessEvents();
+
+#if RETRO_DISCORD_RPC
+        const char *presenceState = "In menus";
+        if (gameMode == ENGINE_INITPAUSE || stageMode == STAGEMODE_PAUSED) {
+            presenceState = "Paused";
+        }
+        else if (gameMode == ENGINE_MAINGAME && stageMode == STAGEMODE_NORMAL && activeStageList >= 0
+                 && activeStageList < STAGELIST_MAX && stageListPosition >= 0
+                 && stageListPosition < stageListCount[activeStageList]) {
+            presenceState = stageList[activeStageList][stageListPosition].name;
+        }
+        DiscordPresence_Update(gameWindowText, presenceState);
+#endif
 
         // Focus Checks
         if (!(disableFocusPause & 2)) {
@@ -611,6 +630,9 @@ void RetroEngine::Run()
 #if RETRO_USE_MOD_LOADER
     SaveMods();
 #endif
+#endif
+#if RETRO_DISCORD_RPC
+    DiscordPresence_Shutdown();
 #endif
 
 #if RETRO_USING_SDL1 || RETRO_USING_SDL2

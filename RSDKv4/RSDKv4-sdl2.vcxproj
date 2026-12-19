@@ -350,6 +350,7 @@ copy /Y "$(SolutionDir)dependencies\windows\glew\bin\Release\$(Platform)\glew32.
   <ItemGroup>
     <Image Include="RSDKv4 Decomp Icon.ico" />
   </ItemGroup>
+  <Import Project="$(SolutionDir)props\discord_rpc.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

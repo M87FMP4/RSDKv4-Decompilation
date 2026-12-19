@@ -92,9 +92,21 @@ The following cmake arguments are available when compiling:
 - `RETRO_FORCE_CASE_INSENSITIVE`: Forces case insensivity when loading files. Takes a boolean, defaults to `off`.
 - `RETRO_MOD_LOADER`: Enables or disables the mod loader. Takes a boolean, defaults to `on`.
 - `RETRO_NETWORKING`: Enables or disables networking features used for Sonic 2's 2P VS mode. Takes a boolean, defaults to `on`.
+- `RETRO_DISCORD_RPC`: Enables Discord Rich Presence for Windows and Linux CMake builds. Takes a boolean, defaults to `on`.
 - `RETRO_USE_HW_RENDER`: Enables the Hardware Renderer used by the main menu and touch controls UI. Takes a boolean, defaults to `on`.
 - `RETRO_ORIGINAL_CODE`: Removes any custom code. *A playable game will not be built with this enabled.* Takes a boolean, defaults to `off`.
 - `RETRO_SDL_VERSION`: *Only change this if you know what you're doing.* Switches between using SDL1 or SDL2. Takes an integer of either `1` or `2`, defaults to `2`.
+
+### Discord Rich Presence
+
+Discord Rich Presence is supported by the Windows, Linux, and macOS desktop builds. Clone the repository with submodules initialized, then create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and set its Application ID in `settings.ini`:
+
+```ini
+[Discord]
+ClientID=your_application_id
+```
+
+Presence shows the game title and current stage, or the menu/pause state. Leave `ClientID` empty to disable it. The CMake option `RETRO_DISCORD_RPC=OFF` excludes RPC from Windows and Linux CMake builds.
 
 ## Unofficial Branches
 Follow the installation instructions in the readme of each branch.

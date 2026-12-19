@@ -8,6 +8,7 @@ set(RETRO_REVISION 3 CACHE STRING "What revision to compile for. Defaults to Ori
 option(RETRO_FORCE_CASE_INSENSITIVE "Forces case insensivity." OFF)
 option(RETRO_MOD_LOADER "Enables or disables the mod loader." ON)
 option(RETRO_NETWORKING "Enables or disables networking features used for Sonic 2's 2P VS mode." ON)
+option(RETRO_DISCORD_RPC "Enables Discord Rich Presence on desktop platforms." ON)
 option(RETRO_USE_HW_RENDER "Enables usage of the Hardware Render, menus are unplayable without it." ON)
 option(RETRO_DISABLE_PLUS "Disables Plus. Should be set on for any public releases." OFF)
 option(RETRO_ORIGINAL_CODE "Removes any change that differs from the original code, a playable game can't be built this way." OFF)
@@ -18,6 +19,7 @@ if(RETRO_ORIGINAL_CODE)
     set(RETRO_MOD_LOADER OFF)
     set(RETRO_NETWORKING OFF)
 endif()
+
 
 set(RETRO_NAME "RSDKv4")
 
@@ -197,3 +199,50 @@ target_compile_definitions(RetroEngine PRIVATE
     RETRO_DEV_EXTRA="${PLATFORM} - ${CMAKE_CXX_COMPILER_ID}"
     DECOMP_VERSION="${DECOMP_VERSION}"
 )
+
+if(RETRO_DISCORD_RPC AND NOT RETRO_ORIGINAL_CODE)
+    if(PLATFORM STREQUAL "Windows")
+        set(DISCORD_RPC_PLATFORM_SOURCES
+            dependencies/all/discord-rpc/src/connection_win.cpp
+            dependencies/all/discord-rpc/src/discord_register_win.cpp
+        )
+        set(DISCORD_RPC_PLATFORM_DEFINITIONS DISCORD_WINDOWS)
+    elseif(PLATFORM STREQUAL "Linux")
+        set(DISCORD_RPC_PLATFORM_SOURCES
+            dependencies/all/discord-rpc/src/connection_unix.cpp
+            dependencies/all/discord-rpc/src/discord_register_linux.cpp
+        )
+        set(DISCORD_RPC_PLATFORM_DEFINITIONS DISCORD_LINUX)
+    endif()
+
+    if(DISCORD_RPC_PLATFORM_SOURCES)
+        add_library(discord-rpc STATIC
+            dependencies/all/discord-rpc/src/discord_rpc.cpp
+            dependencies/all/discord-rpc/src/rpc_connection.cpp
+            dependencies/all/discord-rpc/src/serialization.cpp
+            ${DISCORD_RPC_PLATFORM_SOURCES}
+        )
+        target_include_directories(discord-rpc PRIVATE
+            dependencies/all/discord-rpc/include
+            dependencies/all/discord-rpc/src
+            dependencies/all/rapidjson/include
+        )
+        set_target_properties(discord-rpc PROPERTIES
+            CXX_STANDARD 14
+            CXX_STANDARD_REQUIRED ON
+        )
+        target_compile_definitions(discord-rpc PRIVATE ${DISCORD_RPC_PLATFORM_DEFINITIONS})
+
+        if(PLATFORM STREQUAL "Windows")
+            target_link_libraries(discord-rpc PRIVATE psapi advapi32)
+        else()
+            find_package(Threads REQUIRED)
+            target_link_libraries(discord-rpc PRIVATE Threads::Threads)
+        endif()
+
+        target_sources(RetroEngine PRIVATE RSDKv4/DiscordPresence.cpp)
+        target_include_directories(RetroEngine PRIVATE dependencies/all/discord-rpc/include)
+        target_compile_definitions(RetroEngine PRIVATE RETRO_DISCORD_RPC=1)
+        target_link_libraries(RetroEngine discord-rpc)
+    endif()
+endif()

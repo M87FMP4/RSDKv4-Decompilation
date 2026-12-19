@@ -18,6 +18,10 @@
 #define RETRO_USE_NETWORKING (!RETRO_USE_ORIGINAL_CODE && 1)
 #endif
 
+#ifndef RETRO_DISCORD_RPC
+#define RETRO_DISCORD_RPC 0
+#endif
+
 // Forces all DLC flags to be disabled, this should be enabled in any public releases
 #ifndef RSDK_AUTOBUILD
 #define RSDK_AUTOBUILD (0)

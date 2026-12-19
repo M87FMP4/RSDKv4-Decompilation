@@ -14,6 +14,13 @@
 		C928352F26461CDE00D51CCE /* Ogg.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C96219902589B50100B47AB3 /* Ogg.framework */; };
 		C928353026461CDE00D51CCE /* Ogg.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C96219902589B50100B47AB3 /* Ogg.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C9283534264621BB00D51CCE /* cocoaHelpers.mm in Sources */ = {isa = PBXBuildFile; fileRef = C9283533264621BB00D51CCE /* cocoaHelpers.mm */; };
+		D15C0001264A000000000001 /* DiscordPresence.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D15C0006264A000000000006 /* DiscordPresence.cpp */; };
+		D15C0002264A000000000002 /* discord_rpc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D15C0007264A000000000007 /* discord_rpc.cpp */; };
+		D15C0003264A000000000003 /* rpc_connection.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D15C0008264A000000000008 /* rpc_connection.cpp */; };
+		D15C0004264A000000000004 /* serialization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D15C0009264A000000000009 /* serialization.cpp */; };
+		D15C0005264A000000000005 /* connection_unix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D15C000A264A00000000000A /* connection_unix.cpp */; };
+		D15C000B264A00000000000B /* discord_register_osx.m in Sources */ = {isa = PBXBuildFile; fileRef = D15C000C264A00000000000C /* discord_register_osx.m */; };
+		D15C000D264A00000000000D /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D15C000E264A00000000000E /* AppKit.framework */; };
 		C962193925898B0B00B47AB3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C962193625898B0A00B47AB3 /* Assets.xcassets */; };
 		C962193E25898B6000B47AB3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C962193C25898B6000B47AB3 /* Main.storyboard */; };
 		C962196C25898BF600B47AB3 /* Audio.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C962195625898BF500B47AB3 /* Audio.cpp */; };
@@ -242,6 +249,13 @@
 		C975E71F26E31AB200F09AD4 /* tinyxml2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = tinyxml2.h; path = dependencies/all/tinyxml2/tinyxml2.h; sourceTree = SOURCE_ROOT; };
 		C975E72026E31AC000F09AD4 /* tinyxml2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinyxml2.cpp; path = dependencies/all/tinyxml2/tinyxml2.cpp; sourceTree = SOURCE_ROOT; };
 		C975E72226E31F0700F09AD4 /* libGLEW.2.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libGLEW.2.1.0.dylib; path = dependencies/mac/glew/2.1.0_1/lib/libGLEW.2.1.0.dylib; sourceTree = "<group>"; };
+		D15C0006264A000000000006 /* DiscordPresence.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DiscordPresence.cpp; path = RSDKv4/DiscordPresence.cpp; sourceTree = SOURCE_ROOT; };
+		D15C0007264A000000000007 /* discord_rpc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = discord_rpc.cpp; path = dependencies/all/discord-rpc/src/discord_rpc.cpp; sourceTree = SOURCE_ROOT; };
+		D15C0008264A000000000008 /* rpc_connection.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = rpc_connection.cpp; path = dependencies/all/discord-rpc/src/rpc_connection.cpp; sourceTree = SOURCE_ROOT; };
+		D15C0009264A000000000009 /* serialization.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = serialization.cpp; path = dependencies/all/discord-rpc/src/serialization.cpp; sourceTree = SOURCE_ROOT; };
+		D15C000A264A00000000000A /* connection_unix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = connection_unix.cpp; path = dependencies/all/discord-rpc/src/connection_unix.cpp; sourceTree = SOURCE_ROOT; };
+		D15C000C264A00000000000C /* discord_register_osx.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = discord_register_osx.m; path = dependencies/all/discord-rpc/src/discord_register_osx.m; sourceTree = SOURCE_ROOT; };
+		D15C000E264A00000000000E /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -249,6 +263,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D15C000D264A00000000000D /* AppKit.framework in Frameworks */,
 				C928352F26461CDE00D51CCE /* Ogg.framework in Frameworks */,
 				C975E69926E3190B00F09AD4 /* OpenGL.framework in Frameworks */,
 				C928352D26461CDC00D51CCE /* SDL2.framework in Frameworks */,
@@ -310,6 +325,12 @@
 			isa = PBXGroup;
 			children = (
 				C975E71426E3199000F09AD4 /* ModAPI.cpp */,
+				D15C0006264A000000000006 /* DiscordPresence.cpp */,
+				D15C0007264A000000000007 /* discord_rpc.cpp */,
+				D15C0008264A000000000008 /* rpc_connection.cpp */,
+				D15C0009264A000000000009 /* serialization.cpp */,
+				D15C000A264A00000000000A /* connection_unix.cpp */,
+				D15C000C264A00000000000C /* discord_register_osx.m */,
 				C975E71326E3199000F09AD4 /* Networking.cpp */,
 				C975E71526E3199000F09AD4 /* Renderer.cpp */,
 				C92835322646219F00D51CCE /* Helpers */,
@@ -372,6 +393,7 @@
 		C96219822589B10600B47AB3 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				D15C000E264A00000000000E /* AppKit.framework */,
 				C975E72226E31F0700F09AD4 /* libGLEW.2.1.0.dylib */,
 				C975E69826E3190B00F09AD4 /* OpenGL.framework */,
 				C96219962589B51E00B47AB3 /* Theora.framework */,
@@ -549,6 +571,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D15C0001264A000000000001 /* DiscordPresence.cpp in Sources */,
+				D15C0002264A000000000002 /* discord_rpc.cpp in Sources */,
+				D15C0003264A000000000003 /* rpc_connection.cpp in Sources */,
+				D15C0004264A000000000004 /* serialization.cpp in Sources */,
+				D15C0005264A000000000005 /* connection_unix.cpp in Sources */,
+				D15C000B264A00000000000B /* discord_register_osx.m in Sources */,
 				C962197B25898BF600B47AB3 /* Script.cpp in Sources */,
 				C975E70326E3197400F09AD4 /* MenuBG.cpp in Sources */,
 				C975E70826E3197400F09AD4 /* OptionsMenu.cpp in Sources */,
@@ -767,6 +795,14 @@
 					"$(PROJECT_DIR)/dependencies/all/asio/asio/include",
 					"$(PROJECT_DIR)/dependencies/all/tinyxml2",
 					"$(PROJECT_DIR)/dependencies/all/stb-image",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/include",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/src",
+					"$(PROJECT_DIR)/dependencies/all/rapidjson/include",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"RETRO_DISCORD_RPC=1",
+					DISCORD_OSX,
+					"$(inherited)",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/dependencies/mac/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -805,6 +841,14 @@
 					"$(PROJECT_DIR)/dependencies/all/asio/asio/include",
 					"$(PROJECT_DIR)/dependencies/all/tinyxml2",
 					"$(PROJECT_DIR)/dependencies/all/stb-image",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/include",
+					"$(PROJECT_DIR)/dependencies/all/discord-rpc/src",
+					"$(PROJECT_DIR)/dependencies/all/rapidjson/include",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"RETRO_DISCORD_RPC=1",
+					DISCORD_OSX,
+					"$(inherited)",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/dependencies/mac/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
