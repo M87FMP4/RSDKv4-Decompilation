@@ -30,7 +30,7 @@ if(RETRO_USE_HW_RENDER)
     find_package(GLEW CONFIG)
 
     if(NOT GLEW_FOUND)
-        message(NOTICE "could not find glew, attempting to build from source")
+        message(FATAL_ERROR "GLEW was not found. Install it through vcpkg and pass CMAKE_TOOLCHAIN_FILE and CMAKE_PREFIX_PATH.")
 
     else()
         message("found GLEW")

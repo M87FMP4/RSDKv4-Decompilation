@@ -126,6 +126,9 @@ endif()
 if(COMPILE_VORBIS)
     set(VORBIS_DIR dependencies/${DEP_PATH}/libvorbis)
     set(OGG_DIR dependencies/${DEP_PATH}/libogg)
+    if(NOT EXISTS "${VORBIS_DIR}/lib/analysis.c")
+        message(FATAL_ERROR "libvorbis sources are missing. Install libvorbis through vcpkg and configure CMake with CMAKE_TOOLCHAIN_FILE.")
+    endif()
     add_library(libvorbis STATIC
         ${VORBIS_DIR}/lib/analysis.c
         ${VORBIS_DIR}/lib/barkmel.c
@@ -201,6 +204,9 @@ target_compile_definitions(RetroEngine PRIVATE
 )
 
 if(RETRO_DISCORD_RPC AND NOT RETRO_ORIGINAL_CODE)
+    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/all/discord-rpc/src/discord_rpc.cpp")
+        message(FATAL_ERROR "Discord RPC submodule is missing. Run: git submodule update --init --recursive")
+    endif()
     if(PLATFORM STREQUAL "Windows")
         set(DISCORD_RPC_PLATFORM_SOURCES
             dependencies/all/discord-rpc/src/connection_win.cpp
